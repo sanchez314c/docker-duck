@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: DockerBar Documentation
+    url: https://github.com/yourusername/DockerBar#readme
+    about: Check the documentation for common questions and setup instructions
+  - name: Docker Community
+    url: https://forums.docker.com/
+    about: Get help with Docker-specific questions
+  - name: Swift Community
+    url: https://forums.swift.org/
+    about: Get help with Swift and SwiftUI development questions
