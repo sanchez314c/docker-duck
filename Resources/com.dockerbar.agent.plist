@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.dockerbar.agent</string>
+    
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Applications/DockerBar.app/Contents/MacOS/DockerBar</string>
+    </array>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <true/>
+    
+    <key>StandardOutPath</key>
+    <string>/tmp/com.dockerbar.agent.stdout.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/tmp/com.dockerbar.agent.stderr.log</string>
+    
+    <key>WorkingDirectory</key>
+    <string>/Applications/DockerBar.app/Contents/MacOS</string>
+    
+    <key>ProcessType</key>
+    <string>Background</string>
+    
+    <key>EnableTransactions</key>
+    <false/>
+    
+    <key>HardResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>256</integer>
+    </dict>
+    
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>2048</integer>
+    </dict>
+    
+    <key>LaunchOnlyOnce</key>
+    <false/>
+    
+    <key>AbandonProcessGroup</key>
+    <true/>
+</dict>
+</plist>

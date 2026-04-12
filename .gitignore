@@ -1,0 +1,76 @@
+# Xcode
+.DS_Store
+._*
+*.xcuserstate
+xcuserdata/
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Archives
+archive/
+*.zip
+*.tar.gz
+*.tar
+*.tgz
+
+# Legacy versions
+legacy/
+
+# Build outputs
+build/
+dist/
+*.app
+*.dSYM
+
+# Temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache/
+coverage/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+
+# Serena
+.serena/cache/
+
+# macOS
+.AppleDouble
+.LSOverride
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent

@@ -1,0 +1,32 @@
+# Auto detect text files
+* text=auto
+
+# Swift source files
+*.swift text diff=swift linguist-generated=false
+
+# Xcode files
+*.pbxproj text diff=plist
+*.xcworkspacedata text diff=plist
+*.xcscheme text diff=plist
+
+# Text files
+*.md text diff=markdown
+*.txt text
+*.yml text
+*.yaml text
+*.json text
+*.sh text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.pdf binary
+*.zip binary
+*.gz binary
+
+# Normalize line endings for text files
+* text=auto eol=lf

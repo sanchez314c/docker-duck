@@ -1,0 +1,48 @@
+
+Created comprehensive Swift data models for Docker container management with real-time ObservableObject updates:
+
+## Files Created:
+
+1. **DockerContainer.swift** - Core data models
+   - `Container` struct with name, status, ID, image properties
+   - `ContainerStatus` enum with all Docker states
+   - `PortMapping` for port bindings
+   - `ContainerStats` for performance metrics
+
+2. **ContainerManager.swift** - ObservableObject for real-time updates
+   - Automatic 5-second refresh intervals
+   - Container lifecycle management (start/stop/restart/pause/resume/remove)
+   - Network monitoring and error handling
+   - Search and filtering capabilities
+
+3. **DockerAPIClient.swift** - Docker Remote API integration
+   - Full REST API client with async/await
+   - Container operations and statistics
+   - Comprehensive error handling
+
+4. **ContainerListView.swift** - Main SwiftUI interface
+   - Real-time container list with search/filter
+   - Status chips and statistics display
+   - Pull-to-refresh and action menus
+
+5. **ContainerLogsView.swift** - Log viewing interface
+   - Configurable line limits
+   - Auto-scroll and copy functionality
+
+6. **ContainerInspectView.swift** - Container details
+   - Comprehensive configuration display
+   - Network, mount, and environment information
+
+7. **README.md** - Complete documentation
+
+## Key Features:
+
+✅ **Real-time Updates**: Automatic refresh every 5 seconds
+✅ **Complete Lifecycle**: Start, stop, restart, pause, resume, remove
+✅ **Live Statistics**: CPU, memory, network monitoring
+✅ **Search & Filter**: By name, image, ID, or status
+✅ **Error Handling**: Comprehensive error management
+✅ **SwiftUI Native**: Modern, responsive interface
+✅ **Docker API**: Full Remote API v1.41 integration
+
+The models support all major Docker container operations with SwiftUI's `@Published` properties for automatic UI updates when container states change.

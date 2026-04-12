@@ -1,0 +1,2 @@
+
+Now I need to remove all the duplicate definitions from DockerCLI.swift. Let me create a clean version:
