@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  create-release:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+        
+    - name: Extract version
+      id: version
+      run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+      
+    - name: Build release
+      run: |
+        ./Scripts/run-source-macos.sh --build
+        
+    - name: Create DMG
+      run: |
+        mkdir -p dmg/DockerBar
+        cp -R build/DockerBar.app dmg/DockerBar/
+        
+        # Create DMG
+        hdiutil create -volname "DockerBar" \
+          -srcfolder dmg \
+          -ov -format UDZO \
+          "DockerBar-${{ steps.version.outputs.VERSION }}.dmg"
+          
+    - name: Create ZIP
+      run: |
+        cd build
+        zip -r "../DockerBar-${{ steps.version.outputs.VERSION }}.zip" DockerBar.app
+        
+    - name: Generate Release Notes
+      id: release_notes
+      run: |
+        # Get commits since last tag
+        PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+        
+        if [ -n "$PREV_TAG" ]; then
+          echo "CHANGELOG<<EOF" >> $GITHUB_OUTPUT
+          git log --pretty=format:"- %s (%h)" $PREV_TAG..HEAD >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        else
+          echo "CHANGELOG<<EOF" >> $GITHUB_OUTPUT
+          echo "Initial release of DockerBar" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+        fi
+        
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: ${{ github.ref_name }}
+        name: DockerBar ${{ steps.version.outputs.VERSION }}
+        body: |
+          ## 🚀 DockerBar ${{ steps.version.outputs.VERSION }}
+          
+          ${{ steps.release_notes.outputs.CHANGELOG }}
+          
+          ### 📦 Downloads
+          - **DMG**: Recommended for macOS users
+          - **ZIP**: Alternative archive format
+          
+          ### 🔧 Installation
+          1. Download the DMG file
+          2. Double-click to mount
+          3. Drag DockerBar to Applications
+          4. Launch from Applications folder
+          
+          ### ⚙️ Auto-start (Optional)
+          ```bash
+          ./Scripts/install-autostart.sh --install
+          ```
+        files: |
+          DockerBar-${{ steps.version.outputs.VERSION }}.dmg
+          DockerBar-${{ steps.version.outputs.VERSION }}.zip
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

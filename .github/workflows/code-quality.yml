@@ -1,0 +1,68 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  swiftlint:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Install SwiftLint
+      run: |
+        brew install swiftlint
+        
+    - name: Run SwiftLint
+      run: |
+        swiftlint --strict
+        
+  format-check:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup SwiftFormat
+      run: |
+        brew install swiftformat
+        
+    - name: Check code formatting
+      run: |
+        swiftformat --lint Sources/
+        
+  documentation:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Check documentation coverage
+      run: |
+        # Check if README is up to date
+        if [ ! -f README.md ]; then
+          echo "README.md is missing"
+          exit 1
+        fi
+        
+        # Check if all public APIs are documented
+        find Sources/ -name "*.swift" -exec grep -l "///" {} \; | wc -l > documented_count
+        find Sources/ -name "*.swift" | wc -l > total_count
+        
+        DOCUMENTED=$(cat documented_count)
+        TOTAL=$(cat total_count)
+        COVERAGE=$((DOCUMENTED * 100 / TOTAL))
+        
+        echo "Documentation coverage: $COVERAGE% ($DOCUMENTED/$TOTAL files)"
+        
+        if [ $COVERAGE -lt 80 ]; then
+          echo "Documentation coverage is below 80%"
+          exit 1
+        fi
