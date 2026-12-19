@@ -74,3 +74,7 @@ Desktop.ini
 .Trashes
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
+!.env.example
+node_modules/
+.venv/
+venv/
